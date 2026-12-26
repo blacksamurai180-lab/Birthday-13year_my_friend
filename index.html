@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>С днём рождения — 13 лет!</title>
+<style>
+  :root{
+    --bg:#160c14; --card:#fff6fa; --ink:#2b1424; --accent:#e11d74; --muted:#7a4b67;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; min-height:100vh;
+    font-family:system-ui,-apple-system,sans-serif;
+    background:radial-gradient(circle at top,#36132b,var(--bg));
+    color:#fff; display:flex; justify-content:center;
+    padding:20px 14px 80px;
+    overflow-x:hidden;
+  }
+  .wrap{width:100%;max-width:720px;display:flex;flex-direction:column;gap:18px;}
+
+  .whirl{
+    position:relative; height:220px; perspective:900px;
+    overflow:hidden; border-radius:18px;
+    background:radial-gradient(circle at 50% 50%, rgba(225,29,116,.25), rgba(0,0,0,0) 70%);
+  }
+  .whirl-ring{
+    position:absolute; inset:0;
+    transform-style:preserve-3d;
+    animation:spin 26s linear infinite;
+  }
+  .whirl-item{
+    position:absolute; left:50%; top:50%;
+    font-size:15px; font-weight:700; white-space:nowrap;
+    color:#ffd6ea; text-shadow:0 0 10px rgba(225,29,116,.8);
+    transform-origin:0 0;
+  }
+  @keyframes spin{to{transform:rotateY(360deg);}}
+
+  .cards{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:14px;
+    perspective:1000px;
+  }
+  .card3d{
+    background:linear-gradient(160deg,#fff6fa,#ffe0ef);
+    color:var(--ink); border-radius:20px; padding:16px 12px;
+    text-align:center; box-shadow:0 14px 30px rgba(0,0,0,.45);
+    transform-style:preserve-3d;
+    transition:transform .5s ease, box-shadow .5s ease;
+    animation:float 6s ease-in-out infinite;
+  }
+  .card3d:nth-child(2){animation-delay:-2s;}
+  .card3d:nth-child(3){animation-delay:-4s;}
+  .card3d:hover{transform:rotateY(12deg) rotateX(6deg) translateZ(20px); box-shadow:0 22px 44px rgba(225,29,116,.5);}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  .card3d h3{margin:0 0 6px;font-size:16px;}
+  .card3d p{margin:0;font-size:12px;color:var(--muted);}
+  .card3d .emoji{font-size:26px;display:block;margin-bottom:6px;}
+
+  .cake{
+    position:relative; width:220px; height:180px; margin:10px auto 0;
+  }
+  .layer{
+    position:absolute; left:50%; transform:translateX(-50%);
+    border-radius:14px; box-shadow:inset 0 -6px 0 rgba(0,0,0,.08);
+  }
+  .layer.bottom{width:200px;height:70px;bottom:0;background:#f5a5c8;}
+  .layer.middle{width:170px;height:60px;bottom:64px;background:#ffc2dd;}
+  .layer.top{width:140px;height:52px;bottom:118px;background:#ffe4f0;}
+  .candle{
+    position:absolute; bottom:170px; width:8px; height:34px;
+    background:linear-gradient(#fff,#ffd6ea); border-radius:4px;
+  }
+  .candle::before{
+    content:""; position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+    width:10px; height:14px; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    background:radial-gradient(circle at 50% 70%,#fff,#ffd000 40%,#ff7a00 70%,transparent 72%);
+    animation:flick .8s ease-in-out infinite alternate;
+    filter:drop-shadow(0 0 6px #ffb300);
+  }
+  @keyframes flick{from{transform:translateX(-50%) scale(1);}to{transform:translateX(-50%) scale(1.15);}}
+
+  .frame-card{
+    background:var(--card); color:var(--ink);
+    border-radius:26px; padding:26px 20px;
+    text-align:center;
+    box-shadow:0 0 0 3px rgba(225,29,116,.25),
+               0 20px 50px rgba(0,0,0,.5),
+               inset 0 0 0 2px #fff;
+    position:relative;
+    background-image:radial-gradient(circle at 20% 20%, #ffe0ef 0%, transparent 45%),
+                     radial-gradient(circle at 80% 80%, #ffd0e8 0%, transparent 45%);
+  }
+  .frame-card::after{
+    content:""; position:absolute; inset:10px;
+    border:2px dashed rgba(225,29,116,.35); border-radius:18px; pointer-events:none;
+  }
+  .badge{
+    display:inline-block; background:#ffe0ef; color:#9d174d;
+    padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700;
+    margin-bottom:8px;
+  }
+  h1{margin:0 0 12px;font-size:22px;line-height:1.2;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="whirl"><div class="whirl-ring" id="whirlRing"></div></div>
+
+  <div class="cards">
+    <div class="card3d">
+      <span class="emoji">🎂</span>
+      <h3>13 лет</h3>
+      <p>Твой день!</p>
+    </div>
+    <div class="card3d">
+      <span class="emoji">🎉</span>
+      <h3>Праздник</h3>
+      <p>Шарики, смех, торт</p>
+    </div>
+    <div class="card3d">
+      <span class="emoji">🎁</span>
+      <h3>Сюрприз</h3>
+      <p>Открой QR-код</p>
+    </div>
+  </div>
+
+  <div class="frame-card">
+    <div class="badge">Сканируй камерой</div>
+    <h1>С днём рождения — 13 лет!</h1>
+    <div class="cake" id="cake"></div>
+  </div>
+
+</div>
+
+<script>
+  const langs = [
+    'С днём рождения','Happy Birthday','Bon anniversaire','¡Feliz cumpleaños!',
+    'Buon compleanno','Alles Gute zum Geburtstag','Gelukkige verjaardag',
+    'Gratulerer med dagen','Tillykke med fødselsdagen','Grattis på födelsedagen',
+    'Onneksi olkoon','Zuhaitzetan','Sretan rođendan','Všechno nejlepší',
+    'Všetko najlepšie','Wszystkiego najlepszego','La mulți ani','Среќен роденден',
+    'Срећан рођендан','Честит рожден ден','Χρόνια πολλά','Mutlu yıllar',
+    'Χαρούμενα γενέθλια','Щасливого дня народження','Günaydın','生日快乐',
+    'お誕生日おめでとう','생일 축하해','Feliz aniversário',
+    'Joyeux anniversaire','Frohes Fest','Z okazji urodzin','Til hamingju',
+    'Onnellista syntymäpäivää','Feliç aniversari','Zorionak','Lá breithe sona',
+    'Penblwydd Hapus','Buon compleanno','Feliz cumpleaños'
+  ];
+
+  const ring = document.getElementById('whirlRing');
+  const n = langs.length;
+  langs.forEach((w,i)=>{
+    const el = document.createElement('span');
+    el.className='whirl-item';
+    el.textContent = w;
+    const angle = (360/n)*i;
+    const radius = 260;
+    el.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+    ring.appendChild(el);
+  });
+
+  const cake = document.getElementById('cake');
+  const candleCount = 13;
+  for(let i=0;i<candleCount;i++){
+    const c = document.createElement('div');
+    c.className='candle';
+    const left = 42 + i * (136 / candleCount);
+    c.style.left = left + 'px';
+    c.style.animationDelay = (i*0.15)+'s';
+    cake.appendChild(c);
+  }
+  ['bottom','middle','top'].forEach(cls=>{
+    const d = document.createElement('div');
+    d.className = 'layer ' + cls;
+    cake.appendChild(d);
+  });
+</script>
+</body>
+</html>
